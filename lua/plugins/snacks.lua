@@ -1,9 +1,9 @@
 -- oh for fuck sakes!
 local settings = require("settings")
-local preset = "ivy_split"
+local preset = "select"
 
 if vim.g.neovide then
-    preset = "select"
+    preset = "dropdown"
 end
 
 return {

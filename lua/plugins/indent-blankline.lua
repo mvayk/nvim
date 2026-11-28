@@ -1,7 +1,7 @@
 if vim.g.neovide then
     return {
         "lukas-reineke/indent-blankline.nvim",
-        enabled = true,
+        enabled = false,
         lazy = true,
         event = "VeryLazy",
         main = "ibl",

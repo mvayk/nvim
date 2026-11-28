@@ -206,7 +206,7 @@ return {
                 border = settings.border,
             },
         })
-        vim.api.nvim_create_autocmd("BufEnter", {
+        --[[ vim.api.nvim_create_autocmd("BufEnter", {
             pattern = "oil://*",
             group = vim.api.nvim_create_augroup("OilSetCwd", { clear = true }),
             desc = "Change cwd to oil directory on enter",
@@ -219,6 +219,6 @@ return {
                     -- oil.open(dir)
                 end
             end,
-        })
+        }) ]]
     end,
 }

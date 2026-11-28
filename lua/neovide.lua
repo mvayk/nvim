@@ -7,7 +7,7 @@ function M.setup()
         return
     end
 
-    local default_font = "JetBrainsMono Nerd Font Mono:h16"
+    local default_font = "IntoneMono Nerd Font Mono:h16"
     vim.o.linespace = 4
 
     --vim.g.neovide_cursor_vfx_mode = "railgun"
@@ -120,7 +120,7 @@ function M.setup()
     end
 
     if settings.neovide_transparency then
-        vim.g.neovide_opacity = 0.7
+        vim.g.neovide_opacity = 0.9
     end
 
     local function change_font_size(delta)

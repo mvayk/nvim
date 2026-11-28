@@ -36,7 +36,7 @@ M = {
     transparent_background = true,
     --use_matugen = false,
 
-    neovide_transparency = true,
+    neovide_transparency = false,
     neovide_animations = true,
     neovide_line_modes = true,
     neovide_ancient = false,
