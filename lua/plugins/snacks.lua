@@ -3,7 +3,7 @@ local settings = require("settings")
 local preset = "select"
 
 if vim.g.neovide then
-    preset = "dropdown"
+    preset = "vertical"
 end
 
 return {
@@ -32,9 +32,10 @@ return {
             enabled = true,
             layout = {
                 preset = preset,
+                border = settings.border,
                 layout = {
-                    border = settings.border,
-                    backdrop = false,
+                    border = false,
+                    backdrop = true,
                 },
             },
             sources = {
@@ -52,7 +53,7 @@ return {
                         },
                     },
                 },
-                files = { hidden = false }, -- for regular file picker
+                files = { hidden = true }, -- for regular file picker
             },
         },
     },

@@ -7,8 +7,8 @@ function M.setup()
         return
     end
 
-    local default_font = "IntoneMono Nerd Font Mono:h16"
-    vim.o.linespace = 4
+    local default_font = "Annotation Mono:h16"
+    vim.o.linespace = 0
 
     --vim.g.neovide_cursor_vfx_mode = "railgun"
     vim.g.neovide_refresh_rate = 240
