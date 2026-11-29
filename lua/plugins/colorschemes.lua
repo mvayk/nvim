@@ -1979,7 +1979,6 @@ local function install_colorschemes()
         { "casedami/neomodern.nvim", lazy = q },
         { "paulfrische/reddish.nvim", lazy = q },
         { "nikolvs/vim-sunbather", lazy = q },
-        { "tiesen243/vercel.nvim", lazy = q },
         { "srcery-colors/srcery-vim", lazy = q },
         { "marekh19/meowsoot.nvim", lazy = q },
         { "hyperb1iss/silkcircuit", lazy = q },
