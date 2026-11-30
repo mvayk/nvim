@@ -1,21 +1,22 @@
 return {
     "JohnnyJumper/neotypist.nvim",
-    enabled = false,
+    enabled = true,
     lazy = true,
     event = "VeryLazy",
     opts = {
         -- your configuration options here
     },
+
     config = function()
         require("neotypist").setup({
             -- Time in milliseconds between notifications (default: 60000)
             notify_interval = 60 * 1000,
 
             -- High WPM threshold for notification (default: 80)
-            high = 120,
+            high = 1000,
 
             -- Low WPM threshold for notification (default: 20)
-            low = 5,
+            low = 1000,
 
             -- Message to show when WPM is above high threshold
             high_message = "⚡️ You're a cheetah!",
@@ -29,7 +30,7 @@ return {
             notify = false,
 
             -- Time in milliseconds between WPM updates (default: 300)
-            update_time = 300,
+            update_time = 1,
 
             -- Function that returns virtual text to display
             virt_text = function(wpm)

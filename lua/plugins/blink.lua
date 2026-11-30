@@ -95,7 +95,7 @@ if settings.lsp_enabled then
                         -- gap = 1,
                         columns = vim.g.neovide
                                 and not settings.neovide_ancient
-                                and { { "kind_icon" }, { "label", gap = 1 }, { "kind" } }
+                                and { { "label", gap = 1 }, { "kind" }, { "kind_icon" } }
                             or { { "label", gap = 1 }, { "kind" } },
                         components = {
                             label = {
