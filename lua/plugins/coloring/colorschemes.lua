@@ -2014,7 +2014,6 @@ local function install_colorschemes()
         "vscode",
         "dracula",
         "darcula_dark",
-        "oxocarbon",
         "nvim_occult_umbral",
         "aura",
         "visual_studio_code",
