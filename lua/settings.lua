@@ -1,85 +1,70 @@
-local tborder = "none"
-
-if vim.g.neovide then
-    tborder = "none"
-end
-
 local M = {}
 
-local mini_icons = {
-    name = "mini.icons",
-    git = "nvim-mini/mini.icons",
-    conf = function()
-        if M.neovide_ancient then
-            return { style = "ascii" } -- or "ascii" for plain letters
-        end
-        return {}
-    end,
-    setup = function(self)
-        require("mini.icons").setup(self.conf())
-        require("mini.icons").mock_nvim_web_devicons()
-    end,
-}
+M.path = vim.fn.stdpath("config") .. "/lua/local.lua"
+M.client = vim.g.neovide and "neovide" or "nvim"
 
-local web_icons = {
-    name = "nvim-web-devicons",
-    git = "nvim-tree/nvim-web-devicons",
-    conf = {},
-    setup = function(self)
-        require("nvim-web-devicons").setup(self.conf)
-    end,
-}
-
-M = {
-    border = tborder,
-    theme_file = vim.fn.stdpath("data") .. "/last_theme.lua",
-    transparent_background = false,
-    --use_matugen = false,
-
-    neovide_transparency = false,
+local defaults = {
+    theme = "default",
+    colorscheme = "auto",
+    background = "auto",
+    icon_theme = "devicons",
+    transparent_background = true,
+    opacity = 0.9,
     neovide_animations = false,
     neovide_line_modes = true,
-    neovide_ancient = false,
-
-    icon_theme_package = web_icons,
-
     lsp_enabled = true,
-    --lsp_system = "blink", --[[ blink, cmp ]]
     show_blink_documentation = true,
     float_diagnostic = false,
-    understyle = "undercurl", --"underline" | "undercurl" | "underdotted" | "underdashed" | "underdouble" | "none"
+    border = "none",
+    understyle = "underline",
 }
 
-function M.get_glyphs()
-    local glyphs = {
-        error = "",
-        warn = "",
-        info = "",
-        hint = "",
-    }
-
-    if M.neovide_ancient and vim.g.neovide then
-        glyphs = {
-            error = "X",
-            warn = "!",
-            info = "i",
-            hint = "?",
-        }
-    end
-
-    if not vim.g.neovide then
-        glyphs = {
-            error = "E",
-            warn = "W",
-            info = "I",
-            hint = "H",
-        }
-    end
-
-    return glyphs
+local function serialize(value)
+    return vim.inspect(value, { newline = "\n", indent = "    " })
 end
 
-M.icon_theme_package = M.neovide_ancient and mini_icons or web_icons
-M.understyle = M.neovide_ancient and "undercurl" or "underline" -- gets overwritten anyway lel
+local function write_file(value)
+    local file = io.open(M.path, "w")
+    if not file then
+        return
+    end
+    file:write("return " .. serialize(value) .. "\n")
+    file:close()
+end
+
+if not (vim.uv or vim.loop).fs_stat(M.path) then
+    write_file(defaults)
+end
+
+local ok, loaded = pcall(dofile, M.path)
+if not ok or type(loaded) ~= "table" then
+    loaded = {}
+end
+
+M.values = vim.tbl_deep_extend("force", defaults, loaded)
+
+local reserved = {
+    path = true,
+    client = true,
+    values = true,
+    save = true,
+    set = true,
+}
+
+for key, value in pairs(M.values) do
+    if not reserved[key] then
+        M[key] = value
+    end
+end
+
+function M.save()
+    write_file(M.values)
+end
+
+function M.set(key, value)
+    M.values[key] = value
+    M[key] = value
+    M.save()
+end
 
 return M

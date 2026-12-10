@@ -1,4 +1,11 @@
 local function anti_background()
+    local settings = require("settings")
+    local theme = require("theme").get()
+
+    if not theme.transparent then
+        return
+    end
+
     local groups = {
         "Normal",
         "NormalNC",
@@ -112,29 +119,14 @@ local function anti_background()
     local keep_in_neovide = { Normal = true, NormalNC = true }
 
     for _, group in ipairs(groups) do
-        if not (vim.g.neovide and keep_in_neovide[group]) then
+        if not (settings.client == "neovide" and keep_in_neovide[group]) then
             vim.cmd(("hi %s guibg=NONE ctermbg=NONE"):format(group))
         end
     end
 
-    -- vim.api.nvim_set_hl(0, "DiagnosticUnderlineError", { undercurl = true, sp = "#ff5555" })
-    -- vim.api.nvim_set_hl(0, "DiagnosticUnderlineWarn", { undercurl = true, sp = "#ffaa00" })
-    -- vim.api.nvim_set_hl(0, "DiagnosticUnderlineInfo", { undercurl = true, sp = "#cccccc" })
-    -- vim.api.nvim_set_hl(0, "DiagnosticUnderlineHint", { undercurl = true, sp = "#cccccc" })
-    --
-    -- vim.api.nvim_set_hl(0, "DiagnosticSignError", { fg = "#ff5555" })
-    -- vim.api.nvim_set_hl(0, "DiagnosticSignWarn", { fg = "#ffaa00" })
-    -- vim.api.nvim_set_hl(0, "DiagnosticSignInfo", { fg = "#cccccc" })
-    -- vim.api.nvim_set_hl(0, "DiagnosticSignHint", { fg = "#cccccc" })
-    --
-    -- vim.api.nvim_set_hl(0, "DiagnosticVirtualTextError", { fg = "#ff5555" })
-    -- vim.api.nvim_set_hl(0, "DiagnosticVirtualTextWarn", { fg = "#ffaa00" })
-    -- vim.api.nvim_set_hl(0, "DiagnosticVirtualTextInfo", { fg = "#cccccc" })
-    -- vim.api.nvim_set_hl(0, "DiagnosticVirtualTextHint", { fg = "#cccccc" })
-
     vim.api.nvim_set_hl(0, "IblScope", { link = "LineNr" })
 
-    if require("plugins.neo-tree").enabled then
+    if require("layer").layers["file-trees"]["neo-tree"].enable then
         vim.api.nvim_create_autocmd("FileType", {
             pattern = "neo-tree",
             callback = function()
@@ -142,9 +134,6 @@ local function anti_background()
             end,
         })
     end
-
-    -- nixos shenanigans cause this to be undercurled for some reason probably
-    --vim.api.nvim_set_hl(0, "@lsp.type.unresolvedReference", { undercurl = false })
 end
 
 return anti_background

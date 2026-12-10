@@ -1,23 +1,21 @@
+local layer = require("layer")
+
 local plugins = {}
 
-local plugin_path = vim.fn.stdpath("config") .. "/lua/plugins"
+for _, layer_name in ipairs(layer.order) do
+    local entries = layer.layers[layer_name] or {}
+    local names = vim.tbl_keys(entries)
+    table.sort(names)
 
-local uv = vim.loop
-local handle = uv.fs_scandir(plugin_path)
+    for _, plugin_name in ipairs(names) do
+        if entries[plugin_name].enable then
+            local module = "plugins." .. layer_name .. "." .. plugin_name
+            local ok, specs = pcall(require, module)
 
-if handle then
-    while true do
-        local name, type = uv.fs_scandir_next(handle)
-        if not name then
-            break
-        end
-        if type == "file" and name:match("%.lua$") and name ~= "init.lua" then
-            local mod_name = name:gsub("%.lua$", "")
-            local ok, plugin = pcall(require, "plugins." .. mod_name)
-            if ok and plugin then
-                vim.list_extend(plugins, plugin)
-            else
-                vim.notify("Failed to load plugin module: " .. mod_name, vim.log.levels.WARN)
+            if ok and specs then
+                plugins[#plugins + 1] = specs
+            elseif not ok then
+                vim.notify(("Failed to load %s: %s"):format(module, specs), vim.log.levels.ERROR)
             end
         end
     end

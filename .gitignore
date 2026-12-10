@@ -2,3 +2,4 @@ colors/dms.lua
 lua/matugen-generated.lua
 lua/matugen.lua
 lua/plugins/matugen-noctalia.lua
+lua/local.lua

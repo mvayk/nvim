@@ -20,7 +20,7 @@ local function get(name)
 end
 
 function M.apply()
-    local style = require("settings").understyle or "underline"
+    local style = require("theme").get().understyle or "underline"
 
     vim.diagnostic.config({ underline = style ~= "none" })
 

@@ -1,0 +1,136 @@
+local settings = require("settings")
+local theme = require("theme").get()
+
+local M = {}
+
+M.order = {
+    "ui",
+    "coloring",
+    "completion",
+    "diagnostics",
+    "editing",
+    "tools",
+    "external",
+    "git",
+    "file-explorers",
+    "file-trees",
+    "search",
+    "statuslines",
+    "winbars",
+    "visual",
+}
+
+M.layers = {
+    ui = {
+        ["dashboard"] = { enable = false },
+        ["icons-theme"] = { enable = true },
+        ["noice"] = { enable = false },
+        ["nvim-treesitter"] = { enable = true },
+        ["snacks"] = { enable = true },
+        ["which-key"] = { enable = true },
+    },
+    coloring = {
+        ["colorizer"] = { enable = false },
+        ["colorschemes"] = { enable = true },
+        ["neopywal"] = { enable = false },
+    },
+    completion = {
+        ["blink"] = { enable = settings.lsp_enabled },
+        ["colorful-menu"] = { enable = true },
+        ["fidget"] = { enable = true },
+        ["hover"] = { enable = false },
+        ["lsp"] = { enable = settings.lsp_enabled },
+        ["lsp-old"] = { enable = false },
+        ["lspsaga"] = { enable = false },
+        ["nvim-lsp-endhints"] = { enable = true },
+        ["pretty-hover"] = { enable = true },
+    },
+    diagnostics = {
+        ["diagflow"] = { enable = false },
+        ["nvim-hlslens"] = { enable = true },
+        ["tiny-inline-diagnostic"] = { enable = true },
+        ["trouble"] = { enable = true },
+    },
+    editing = {
+        ["comment"] = { enable = true },
+        ["flash"] = { enable = false },
+        ["leap"] = { enable = false },
+        ["multicursor"] = { enable = true },
+        ["nvim-autopairs"] = { enable = true },
+        ["nvim-ts-autotag"] = { enable = false },
+        ["surround"] = { enable = true },
+        ["yankassassin"] = { enable = true },
+    },
+    tools = {
+        ["bookmarks"] = { enable = false },
+        ["capslock"] = { enable = false },
+        ["conform"] = { enable = true },
+        ["dap"] = { enable = false },
+        ["garbage-day"] = { enable = false },
+        ["grug-far"] = { enable = true },
+        ["marks"] = { enable = false },
+        ["nvim-luapad"] = { enable = false },
+        ["nvim-window-picker"] = { enable = false },
+        ["overseer"] = { enable = true },
+        ["persistence"] = { enable = false },
+        ["project"] = { enable = true },
+        ["resession"] = { enable = settings.client == "neovide" },
+        ["todo-comments"] = { enable = true },
+        ["undotree"] = { enable = true },
+    },
+    external = {
+        ["codeium"] = { enable = false },
+        ["cord"] = { enable = true },
+        ["custom"] = { enable = false },
+        ["eagle"] = { enable = false },
+        ["neotypist"] = { enable = false },
+        ["presence"] = { enable = false },
+    },
+    git = {
+        ["diffview"] = { enable = true },
+        ["gitsigns"] = { enable = true },
+        ["glance"] = { enable = true },
+        ["neogit"] = { enable = true },
+    },
+    ["file-explorers"] = {
+        ["dired"] = { enable = false },
+        ["nnn"] = { enable = false },
+        ["oil"] = { enable = true },
+    },
+    ["file-trees"] = {
+        ["neo-tree"] = { enable = false },
+        ["nvim-tree"] = { enable = true },
+        ["outline"] = { enable = false },
+        ["project-outline"] = { enable = false },
+    },
+    search = {
+        ["telescope"] = { enable = false },
+    },
+    statuslines = {
+        ["galaxy-line"] = { enable = false },
+        ["heirline"] = { enable = false },
+        ["incline"] = { enable = false },
+        ["lualine"] = { enable = theme.statusline == "lualine" },
+        ["slimline"] = { enable = false },
+        ["statuscol"] = { enable = true },
+    },
+    winbars = {
+        ["barbar"] = { enable = false },
+        ["bufferline"] = { enable = false },
+        ["cokeline"] = { enable = false },
+        ["dropbar"] = { enable = false },
+    },
+    visual = {
+        ["beacon"] = { enable = false },
+        ["indent-blankline"] = { enable = false },
+        ["neoscroll"] = { enable = false },
+        ["no-neck-pain"] = { enable = false },
+        ["nvim-cursorline"] = { enable = true },
+        ["nvim-scrollbar"] = { enable = false },
+        ["nvim-ufo"] = { enable = false },
+        ["render-markdown"] = { enable = true },
+        ["smear-cursor"] = { enable = false },
+    },
+}
+
+return M
