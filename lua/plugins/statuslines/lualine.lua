@@ -11,6 +11,6 @@ return {
     lazy = false,
     dependencies = { icon_package.git },
     config = function()
-        require("lualine").setup({})
+        require("lualine.custom").setup()
     end,
 }

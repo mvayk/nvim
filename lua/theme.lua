@@ -70,6 +70,7 @@ end
 
 M.themes = {
     default = {
+        name = "default",
         colorscheme = "rose-pine",
         background = "dark",
         transparent = true,
@@ -78,7 +79,7 @@ M.themes = {
         cursorline = false,
         cursorcolumn = false,
         winbar = nil,
-        statusline = "none",
+        statusline = "lualine",
         laststatus = 0,
         animations = false,
         font = "Annotation Mono:h16:#e-subpixelantialias",
@@ -99,6 +100,7 @@ M.themes = {
         scale_factor = nil,
     },
     win95 = {
+        name = "win95",
         colorscheme = "win95",
         background = "dark",
         transparent = false,
@@ -182,8 +184,13 @@ function M.apply()
     end
     vim.o.winbar = theme.winbar or ""
 
-    if theme.statusline == "lualine" then
+    if theme.name == "win95" then
         local ok, statusline = pcall(require, "lualine.win95")
+        if ok then
+            statusline.setup()
+        end
+    elseif theme.statusline == "lualine" then
+        local ok, statusline = pcall(require, "lualine")
         if ok then
             statusline.setup()
         end
