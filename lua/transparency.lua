@@ -1,3 +1,18 @@
+local function clear_background(group, depth)
+    depth = (depth or 0) + 1
+    if depth > 5 then
+        return
+    end
+
+    local hl = vim.api.nvim_get_hl(0, { name = group, link = true })
+    if hl and hl.link then
+        clear_background(hl.link, depth)
+        return
+    end
+
+    vim.cmd(("hi %s guibg=NONE ctermbg=NONE"):format(group))
+end
+
 local function anti_background()
     local settings = require("settings")
     local theme = require("theme").get()
@@ -121,6 +136,26 @@ local function anti_background()
     for _, group in ipairs(groups) do
         if not (settings.client == "neovide" and keep_in_neovide[group]) then
             vim.cmd(("hi %s guibg=NONE ctermbg=NONE"):format(group))
+        end
+    end
+
+    local border = settings.border
+    local has_border = border ~= nil and border ~= false and border ~= "none"
+    if has_border then
+        for _, group in ipairs({
+            "Pmenu",
+            "PmenuKind",
+            "PmenuExtra",
+            "PmenuSbar",
+            "BlinkCmpMenu",
+            "BlinkCmpMenuBorder",
+            "BlinkCmpDoc",
+            "BlinkCmpDocBorder",
+            "BlinkCmpDocSeparator",
+            "BlinkCmpSignatureHelp",
+            "BlinkCmpSignatureHelpBorder",
+        }) do
+            clear_background(group)
         end
     end
 
