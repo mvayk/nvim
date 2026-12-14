@@ -45,6 +45,17 @@ local fancy_listchars = {
     nbsp = "",
 }
 
+local cursor_shapes = {
+    solid = {
+        blink = "a:block-blinkon500-blinkoff500",
+        steady = "a:block",
+    },
+    mode = {
+        blink = "a:block-blinkon500-blinkoff500,i-ci-ve:ver25-blinkon500-blinkoff500",
+        steady = "a:block,i-ci-ve:ver25",
+    },
+}
+
 local function web_icons()
     return {
         name = "nvim-web-devicons",
@@ -87,7 +98,6 @@ M.themes = {
         listchars = nil,
         fillchars = { fold = " ", foldopen = "", foldclose = "", foldsep = " " },
         glyphs = fancy_glyphs,
-        guicursor = "a:block-blinkon500-blinkoff500",
         pixel_geometry = "RGBH",
         progress_bar = true,
         corner_radius = nil,
@@ -117,7 +127,6 @@ M.themes = {
         listchars = win95_listchars,
         fillchars = { fold = " ", foldopen = "+", foldclose = "-", foldsep = " " },
         glyphs = win95_glyphs,
-        guicursor = "a:block-blinkon500-blinkoff500",
         pixel_geometry = "RGBV",
         progress_bar = false,
         corner_radius = 0.0,
@@ -155,6 +164,9 @@ function M.get()
 
     theme.name = name
 
+    local cursor = cursor_shapes[settings.cursor] or cursor_shapes.solid
+    theme.guicursor = settings.client == "neovide" and cursor.blink or cursor.steady
+
     if theme.icons == "ascii" or settings.icon_theme == "mini" then
         theme.icon_theme_package = mini_icons(theme.icons == "ascii" and "ascii" or nil)
     else
@@ -164,7 +176,6 @@ function M.get()
     if settings.client ~= "neovide" and name == "default" then
         theme.listchars = ascii_listchars
         theme.glyphs = ascii_glyphs
-        theme.guicursor = "i:block"
     end
 
     theme.listchars = theme.listchars or fancy_listchars
@@ -183,6 +194,7 @@ function M.apply()
         vim.notify(err, vim.log.levels.ERROR)
     end
     vim.o.winbar = theme.winbar or ""
+    vim.o.guicursor = theme.guicursor
 
     if theme.name == "win95" then
         local ok, statusline = pcall(require, "lualine.win95")

@@ -16,6 +16,7 @@ local defaults = {
     show_blink_documentation = true,
     float_diagnostic = false,
     border = "none",
+    cursor = "solid", --[[ mode, solid ]]
     understyle = "underline",
 }
 
