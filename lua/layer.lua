@@ -38,6 +38,7 @@ M.layers = {
         ["blink"] = { enable = settings.lsp_enabled },
         ["colorful-menu"] = { enable = true },
         ["fidget"] = { enable = true },
+        ["glance"] = { enable = true },
         ["hover"] = { enable = false },
         ["lsp"] = { enable = settings.lsp_enabled },
         ["lsp-old"] = { enable = false },
@@ -89,7 +90,6 @@ M.layers = {
     git = {
         ["diffview"] = { enable = true },
         ["gitsigns"] = { enable = true },
-        ["glance"] = { enable = true },
         ["neogit"] = { enable = true },
     },
     ["file-explorers"] = {
