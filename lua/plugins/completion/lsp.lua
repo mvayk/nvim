@@ -24,7 +24,8 @@ local servers = {
     "clangd",
     "rust_analyzer",
     "pyright",
-    "nil_ls",
+    --"nil_ls",
+    "nixd",
     "marksman",
     "bashls",
 }
