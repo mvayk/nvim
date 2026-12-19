@@ -218,19 +218,21 @@ return {
                 border = settings.border,
             },
         })
-        --[[ vim.api.nvim_create_autocmd("BufEnter", {
-            pattern = "oil://*",
-            group = vim.api.nvim_create_augroup("OilSetCwd", { clear = true }),
-            desc = "Change cwd to oil directory on enter",
-            callback = function()
-                local oil = require("oil")
-                local dir = oil.get_current_dir()
-                if dir then
-                    vim.fn.chdir(dir) -- or vim.api.nvim_set_current_dir(dir)
-                    -- Optional: refresh oil after cwd change (usually not needed)
-                    -- oil.open(dir)
-                end
-            end,
-        }) ]]
+        if not vim.g.neovide then
+            vim.api.nvim_create_autocmd("BufEnter", {
+                pattern = "oil://*",
+                group = vim.api.nvim_create_augroup("OilSetCwd", { clear = true }),
+                desc = "Change cwd to oil directory on enter",
+                callback = function()
+                    local oil = require("oil")
+                    local dir = oil.get_current_dir()
+                    if dir then
+                        vim.fn.chdir(dir) -- or vim.api.nvim_set_current_dir(dir)
+                        -- Optional: refresh oil after cwd change (usually not needed)
+                        -- oil.open(dir)
+                    end
+                end,
+            })
+        end
     end,
 }

@@ -14,7 +14,7 @@ return {
             --detection_methods = { "lsp", "pattern" },
             patterns = { ".git", "package.json", "flake.nix", "shell.nix", "compile_commands.json" }, -- example
             -- add any other custom opts
-            -- enable_autochdir = false,
+            enable_autochdir = not vim.g.neovide,
             -- show_hidden = true,
         })
     end,
