@@ -218,7 +218,7 @@ return {
                 border = settings.border,
             },
         })
-        if not vim.g.neovide then
+        --[[ if not vim.g.neovide then
             vim.api.nvim_create_autocmd("BufEnter", {
                 pattern = "oil://*",
                 group = vim.api.nvim_create_augroup("OilSetCwd", { clear = true }),
@@ -226,13 +226,20 @@ return {
                 callback = function()
                     local oil = require("oil")
                     local dir = oil.get_current_dir()
-                    if dir then
-                        vim.fn.chdir(dir) -- or vim.api.nvim_set_current_dir(dir)
-                        -- Optional: refresh oil after cwd change (usually not needed)
-                        -- oil.open(dir)
+                    if not dir then
+                        return
                     end
+
+                    local ok, project = pcall(require, "project_nvim.project")
+                    if ok then
+                        local root = project.get_project_root()
+                        if root then
+                            return
+                        end
+                    end
+                    vim.fn.chdir(dir)
                 end,
             })
-        end
+        end ]]
     end,
 }

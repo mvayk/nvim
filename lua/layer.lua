@@ -70,7 +70,7 @@ M.layers = {
         ["garbage-day"] = { enable = false },
         ["grug-far"] = { enable = true },
         ["marks"] = { enable = false },
-        ["nvim-luapad"] = { enable = false },
+        ["nvim-luapad"] = { enable = true },
         ["nvim-window-picker"] = { enable = false },
         ["overseer"] = { enable = true },
         ["persistence"] = { enable = false },
